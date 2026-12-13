@@ -1,53 +1,17 @@
-# 从源码启动大肥鱼
+# 调试与验收
 
-[返回产品介绍](../README.md)
+[产品介绍](../README.md) · [首次启动、更新素材与排错](../CONTRIBUTING.md)
 
-## 第一次使用
-
-准备好 Node.js 24、Mao绒绒家园少女版的运行包和 Live2D Cubism SDK for Web 5-r.5。电脑需支持 WebGL 2，最大纹理尺寸至少为 8192。首次安装依赖和下载 SDK 需要联网，准备好后桌宠可以离线运行。
-
-1. 在项目根目录运行 `npm ci` 安装依赖。
-2. 在 [Live2D 官方下载页](https://www.live2d.com/en/sdk/download/web/) 阅读并同意许可后，下载 **Cubism SDK for Web 5-r.5**。将压缩包内包含 Core、Framework 和 Samples 的那一层解压到 `vendor/cubism/`。
-3. 将自己取得的[少女版运行包](https://gf.bilibili.com/item/detail/1108214047)放到下列位置。已有完整的 `.local-model/` 时可以跳过这一步。无需 PSD 和 CMO3 源工程。
-
-```text
-ds-desktop-pet/
-├── 01大肥鱼+工程/
-│   └── 大肥鱼-B站/
-│       ├── 大肥鱼.model3.json
-│       ├── 大肥鱼.moc3
-│       ├── 大肥鱼.8192/
-│       └── EXP/
-└── vendor/
-    └── cubism/
-        ├── Core/
-        ├── Framework/
-        ├── Samples/
-        └── cubism-info.yml
-```
-
-目录树只列出部分文件，请保留完整运行包和 SDK。首次启动时，如果 `.local-model/` 目录不存在，启动脚本会从原包生成一份运行副本。
-
-```sh
-npm run dev
-```
-
-要在本机保留可重复启动的构建版本，先退出桌宠，再运行以下命令。之后在项目目录运行 `npm start` 即可。
+首次克隆请先按启动指南放好 ZIP，执行 `npm ci` 和 `npm run setup`。开发时运行 `npm run dev`，查看全部表情时运行 `npm run debug`。需要测试构建版本时，先退出正在运行的桌宠，再执行以下命令。
 
 ```sh
 npm run build
 npm start
 ```
 
-## 排查启动问题
+## 本地命令
 
-- **提示缺少 Core 或 Framework**　确认 `vendor/cubism/cubism-info.yml` 存在，且 Core 和 Framework 来自同一个 5-r.5 压缩包。
-- **提示缺少模型或表情**　确认原包齐全后执行 `npm run model:prepare`。这会刷新 `.local-model/` 下的生成副本，保留原始素材。再执行 `npm run doctor` 检查 19 个文件、14 个表情与外观项、参数组和纹理。
-- **启动后看不到角色**　先用托盘菜单的「回到当前屏幕」。仍然不可见时，退出桌宠，执行 `npm run debug` 查看加载错误。原始 8192 × 8192 贴图占用较多内存，首次显示可能需要十几秒。
-
-## 开发与验收
-
-本机验证环境为 Node.js 24.18.0、npm 11.16.0、Electron 45.2.1。运行时只读取 `.local-model/pet.model3.json` 和它引用的模型资源。构建版本从 `out/model/` 读取副本，Core 和着色器随渲染页面加载。位置、大小和外观保存在 Electron 用户数据目录的 `pet.json`。
+本机验证环境为 Node.js 24.18.0、npm 11.16.0、Electron 45.2.1。开发时只读取 `.local-model/pet.model3.json` 和它引用的模型资源。构建版本从 `out/model/` 读取副本，Core 和着色器随渲染页面加载。位置、大小和外观保存在 Electron 用户数据目录的 `pet.json`。
 
 | 命令 | 用途 |
 | --- | --- |

@@ -4,7 +4,7 @@
 
 ## 已选方案 · Mao绒绒家园少女版
 
-本地素材位于 `01大肥鱼+工程/大肥鱼-B站`。执行 `node scripts/prepare-model.mjs` 生成本机使用的 [.local-model/pet.model3.json](../.local-model/pet.model3.json)。保留作者原文件，工程、插图、VTS 配置不参与运行。Git 忽略原包和生成目录，发布打包应另设文件白名单。
+本地素材位于 `assets/live2d/deepseek-girl/大肥鱼-B站`。执行 `node scripts/prepare-model.mjs` 生成本机使用的 [.local-model/pet.model3.json](../.local-model/pet.model3.json)。保留作者原文件，工程、插图、VTS 配置不参与运行。Git 忽略原包和生成目录，发布打包应另设文件白名单。
 
 - 原入口未注册表情，眨眼与口型组为空。脚本按 cdi3 的 174 个参数核对引用，补上左右眼和 ParamMouthOpenY，注册 14 个表情与外观开关，保留水印。注册后仍需在运行时驱动眨眼和口型。
 - 15 个原始 exp3 全部使用 Add。3嘴/龇牙、O O/》《、流口水/担心嘴、O嘴/栗子嘴分别共用 PARAM_EXP2、5、7、8 的正负值。切换前淡出旧值，避免相互抵消。

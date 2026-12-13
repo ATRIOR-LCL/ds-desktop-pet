@@ -11,15 +11,16 @@
   "scripts": {
     "model:prepare": "node scripts/prepare-model.mjs",
     "doctor": "node scripts/doctor.mts",
-    "dev": "node scripts/doctor.mts --prepare && electron-vite dev",
-    "debug": "node scripts/doctor.mts --prepare && electron-vite dev -- --pet-debug",
+    "dev": "npm run setup && electron-vite dev",
+    "debug": "npm run setup && electron-vite dev -- --pet-debug",
     "typecheck": "tsc -p vendor/cubism/Framework --noCheck --emitDeclarationOnly --outDir .checks/types && tsc --noEmit",
-    "test": "node --test tests/*.test.mts",
-    "build": "npm run doctor && npm run typecheck && electron-vite build && node scripts/resources.mts",
+    "test": "node --test tests/*.test.mts tests/*.test.mjs",
+    "build": "npm run setup && npm run typecheck && electron-vite build && node scripts/resources.mts",
     "start": "electron .",
     "smoke": "node scripts/smoke.mjs",
     "smoke:desktop": "node scripts/desktop-smoke.mjs",
-    "benchmark": "node scripts/benchmark.mjs blank idle active hidden && node scripts/stats.mjs"
+    "benchmark": "node scripts/benchmark.mjs blank idle active hidden && node scripts/stats.mjs",
+    "setup": "node scripts/doctor.mts --prepare && install-electron"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
@@ -27,7 +28,9 @@
     "electron-vite": "6.0.0",
     "playwright-core": "1.66.0",
     "typescript": "5.9.3",
-    "vite": "7.3.8"
+    "vite": "7.3.8",
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1"
   },
   "files": [
     "out/main/",

@@ -32,7 +32,7 @@
 
 ## 开始使用
 
-目前提供源码运行方式，暂无独立安装包。第一次使用请先按[安装与启动指南](docs/setup.md)准备少女版模型和 Live2D SDK。已完成本地构建的用户，在项目目录运行 `npm start` 即可。
+目前提供源码运行方式，暂无独立安装包。第一次使用请按[启动指南](CONTRIBUTING.md)把少女版免费模型和 Live2D Web SDK 的两份 ZIP 放进 [share/](share/README.md)。无需解压，在项目目录运行 `npm ci`，再运行 `npm run dev` 即可。已有本地构建时可直接运行 `npm start`。
 
 已在 **Apple Silicon Mac** 上实测双屏显示、拖动、点击穿透和重启恢复。Windows 和 Linux 尚待实机验证。Linux 原生 Wayland 下请用顶部拖动区移动窗口，鼠标跟随仅在窗口内生效，透明区域不自动穿透。
 

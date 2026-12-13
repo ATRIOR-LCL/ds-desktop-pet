@@ -2,6 +2,8 @@
 
 2026-12-13 · 项目目录 `/Users/jinhaowu/GitHub/ds-desktop-pet`
 
+> 本文保留开发前的方案与验收条件。当前源码的首次启动步骤见 [CONTRIBUTING.md](../CONTRIBUTING.md)，支持直接从 `share/` 读取本地 ZIP。
+
 ## 1. 新窗口从这里开始
 
 用户已选定 **Mao绒绒家园 · 少女版**，本地已有运行模型和工程文件。目标是在 macOS、Windows 和 Linux 上运行离线桌宠。建议先在当前 Apple Silicon Mac 上打通真实模型渲染，再做桌面交互。以下技术选型和数值是开发建议，可根据实测调整。
@@ -28,9 +30,9 @@ node -e "const m = require('./.local-model/pet.model3.json'); console.log(m.Grou
 
 | 路径 | 用途 |
 |---|---|
-| `01大肥鱼+工程/大肥鱼-B站/` | 原始运行包。原入口没有注册表情，两个参数组为空 |
-| `01大肥鱼+工程/工程/` | PSD 和 CMO3 源工程，首版无需编辑 |
-| `01大肥鱼+工程/插图表情包/` | 10 张附图，暂不加载 |
+| `assets/live2d/deepseek-girl/大肥鱼-B站/` | 原始运行包。原入口没有注册表情，两个参数组为空 |
+| `assets/live2d/deepseek-girl/工程/` | PSD 和 CMO3 源工程，首版无需编辑 |
+| `assets/live2d/deepseek-girl/插图表情包/` | 10 张附图，暂不加载 |
 | `.local-model/pet.model3.json` | 应用唯一模型入口。以所在目录为基准解析所有引用 |
 | `.gitignore` | 已忽略上述素材、压缩包和生成目录。新增依赖、构建输出、私有 SDK 后补充忽略规则 |
 
