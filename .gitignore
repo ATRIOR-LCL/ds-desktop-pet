@@ -1,0 +1,9 @@
+.DS_Store
+/01大肥鱼+工程/
+/01大肥鱼+工程.zip
+/.local-model/
+
+node_modules/
+/vendor/
+/out/
+/.checks/

@@ -1,0 +1,38 @@
+{
+  "name": "ds-desktop-pet",
+  "productName": "大肥鱼",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mao绒绒家园 · 少女版 Live2D 离线桌宠",
+  "main": "out/main/index.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "model:prepare": "node scripts/prepare-model.mjs",
+    "doctor": "node scripts/doctor.mts",
+    "dev": "node scripts/doctor.mts --prepare && electron-vite dev",
+    "debug": "node scripts/doctor.mts --prepare && electron-vite dev -- --pet-debug",
+    "typecheck": "tsc -p vendor/cubism/Framework --noCheck --emitDeclarationOnly --outDir .checks/types && tsc --noEmit",
+    "test": "node --test tests/*.test.mts",
+    "build": "npm run doctor && npm run typecheck && electron-vite build && node scripts/resources.mts",
+    "start": "electron .",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:desktop": "node scripts/desktop-smoke.mjs",
+    "benchmark": "node scripts/benchmark.mjs blank idle active hidden && node scripts/stats.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "electron": "45.2.1",
+    "electron-vite": "6.0.0",
+    "playwright-core": "1.66.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "files": [
+    "out/main/",
+    "out/preload/",
+    "out/renderer/",
+    "out/model/"
+  ]
+}

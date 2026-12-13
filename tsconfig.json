@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "paths": { "@framework/*": ["./.checks/types/*"] },
+    "types": ["node", "vite/client"]
+  },
+  "include": ["src", "tests", "scripts/*.mts", "electron.vite.config.ts", "vendor/cubism/Core/*.d.ts"]
+}

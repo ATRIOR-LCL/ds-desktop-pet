@@ -1,0 +1,67 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  font: 13px system-ui;
+}
+header {
+  background: #152d49;
+  padding: 10px;
+  color: #ddf6ff;
+}
+button,
+select {
+  margin-right: 6px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: #effaff;
+  color: #103b68;
+}
+output {
+  font-variant-numeric: tabular-nums;
+}
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.checker {
+  background: repeating-conic-gradient(#d7e4ed 0 25%, #f2f8fb 0 50%) 0/32px 32px;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+#bounds {
+  position: absolute;
+  pointer-events: none;
+  outline: 1px dashed #0088ba;
+}
+aside {
+  position: absolute;
+  inset: 15% 5% auto;
+  background: #152d49;
+  color: white;
+  padding: 18px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+nav {
+  app-region: drag;
+  padding: 5px;
+  background: #152d49;
+  color: white;
+  text-align: center;
+}
+nav button {
+  app-region: no-drag;
+  margin-left: 14px;
+}
