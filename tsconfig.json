@@ -8,7 +8,7 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "paths": { "@framework/*": ["./.checks/types/*"] },
-    "types": ["node", "vite/client"]
+    "types": ["node", "vite/client", "electron-vite/node"]
   },
   "include": ["src", "tests", "scripts/*.mts", "electron.vite.config.ts", "vendor/cubism/Core/*.d.ts"]
 }

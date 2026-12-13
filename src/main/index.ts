@@ -5,12 +5,15 @@ import {
   dialog,
   globalShortcut,
   ipcMain,
+  nativeTheme,
   powerMonitor,
   screen,
   type Tray
 } from 'electron'
 import { join } from 'node:path'
 import { readFileSync, writeFileSync } from 'node:fs'
+import dockIcon from '../../assets/icons/macos/icon.png?asset'
+import darkDockIcon from '../../assets/icons/macos/icon-dark.png?asset'
 import { openModel } from './model-files'
 import { dimensions, dragPosition, home, restore, type Settings } from './position'
 import { createTray, menu } from './tray'
@@ -27,6 +30,11 @@ const local = debug || wayland
 const devUrl = import.meta.env.DEV ? process.env.ELECTRON_RENDERER_URL : undefined
 
 function start() {
+  if (process.platform === 'darwin') {
+    const updateDockIcon = () => app.dock?.setIcon(nativeTheme.shouldUseDarkColors ? darkDockIcon : dockIcon)
+    updateDockIcon()
+    nativeTheme.on('updated', updateDockIcon)
+  }
   const config = join(app.getPath('userData'), 'pet.json')
   const areas = () => screen.getAllDisplays().map((d) => d.workArea)
   const current = () =>

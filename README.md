@@ -1,6 +1,10 @@
-# DeepSeek 大肥鱼 · Live2D 桌宠
+<p align="center">
+  <img src="assets/icons/web/icon-512.png" width="112" height="112" alt="大肥鱼头像">
+</p>
 
-一只会追着鼠标看、摸摸头就脸红的蓝发鲸鱼娘。
+<h1 align="center">DeepSeek 大肥鱼 · Live2D 桌宠</h1>
+
+<p align="center">一只会追着鼠标看、摸摸头就脸红的蓝发鲸鱼娘。</p>
 
 大肥鱼平时待在桌面一角，轻轻呼吸，偶尔眨眨眼。鼠标靠近时，她会转头看你。她身旁的透明区域可以直接点穿，打开桌面文件时不用先把她挪开。
 
